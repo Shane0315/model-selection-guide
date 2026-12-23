@@ -1,0 +1,612 @@
+<!doctype html><html lang="zh-CN" data-theme="safety-orange"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><meta name="description" content="按产品经理、旅行、购物等直观场景，对比 GPT、Claude、Gemini、DeepSeek 和 GLM；附模型切换成本交互演示。"><title>模型怎么选 · 五家模型场景速查</title><style>/* GZ:TOKENS:START · guizang-design v0.1.0 生成，不要手改；改设计请改 guizang-design 后运行 scripts/sync-skill.mjs */
+:root{
+  --font-display:'Inter','Noto Sans SC','PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif;
+  --font-sans:'Inter','Noto Sans SC','PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif;
+  --font-mono:'JetBrains Mono','Noto Sans SC',ui-monospace,'SF Mono',Menlo,monospace;
+  --sp-1:2px;
+  --sp-2:4px;
+  --sp-3:8px;
+  --sp-4:12px;
+  --sp-5:16px;
+  --sp-6:24px;
+  --sp-7:32px;
+  --sp-8:40px;
+  --sp-9:48px;
+  --sp-10:64px;
+  --sp-11:80px;
+  --sp-12:96px;
+  --sp-13:160px;
+  --radius-none:0px;
+  --radius-xs:0px;
+  --radius-sm:4px;
+  --radius-md:10px;
+  --radius-pill:999px;
+  --ease-standard:cubic-bezier(.2,0,.38,.9);
+  --ease-expressive:cubic-bezier(.4,.14,.3,1);
+  --ease-entrance:cubic-bezier(0,0,.3,1);
+  --ease-entrance-standard:cubic-bezier(0,0,.38,.9);
+  --ease-editorial:cubic-bezier(.22,1,.36,1);
+  --ease-page:cubic-bezier(.77,0,.175,1);
+  --dur-fast-1:70ms;
+  --dur-fast-2:110ms;
+  --dur-moderate-1:150ms;
+  --dur-moderate-2:240ms;
+  --dur-slow-1:400ms;
+  --dur-slow-2:700ms;
+  --dur-page:900ms;
+  --stagger-tight:70ms;
+  --stagger-base:100ms;
+  --stagger-loose:160ms;
+  --move-sm:8px;
+  --move-md:16px;
+  --move-lg:24px;
+  --paper:#fafaf8;
+  --paper-2:#f0f0ee;
+  --ink:#0a0a0a;
+  --muted:#737373;
+  --grey-1:#f0f0ee;
+  --grey-2:#d4d4d2;
+  --grey-3:#737373;
+  --accent:#002FA7;
+  --accent-on:#ffffff;
+  --accent-ink:#002FA7;
+  --accent-bright:#5B7BFF;
+  --accent-deep:#001d6b;
+  --accent-display:#002FA7;
+  --accent-ink-inverse:#96b0ff;
+  --accent-soft:#d5deef;
+  --text-primary:#0a0a0a;
+  --text-body:#252524;
+  --text-secondary:#525252;
+  --text-helper:#737373;
+  --text-placeholder:#a3a3a3;
+  --text-on-color:#ffffff;
+  --line-strong:#a3a3a3;
+  --line:#d4d4d2;
+  --line-subtle:#e0e0e0;
+  --ink-rgb:10,10,10;
+  --paper-rgb:250,250,248;
+  --accent-rgb:0,47,167;
+  --accent-on-rgb:255,255,255;
+  --accent-on-text:#ffffff;
+  --accent-on-text-rgb:255,255,255;
+  color-scheme:light;
+}
+[data-theme="ikb"]{
+  --paper:#fafaf8;
+  --paper-2:#f0f0ee;
+  --ink:#0a0a0a;
+  --muted:#737373;
+  --grey-1:#f0f0ee;
+  --grey-2:#d4d4d2;
+  --grey-3:#737373;
+  --accent:#002FA7;
+  --accent-on:#ffffff;
+  --accent-ink:#002FA7;
+  --accent-bright:#5B7BFF;
+  --accent-deep:#001d6b;
+  --accent-display:#002FA7;
+  --accent-ink-inverse:#96b0ff;
+  --accent-soft:#d5deef;
+  --text-primary:#0a0a0a;
+  --text-body:#252524;
+  --text-secondary:#525252;
+  --text-helper:#737373;
+  --text-placeholder:#a3a3a3;
+  --text-on-color:#ffffff;
+  --line-strong:#a3a3a3;
+  --line:#d4d4d2;
+  --line-subtle:#e0e0e0;
+  --ink-rgb:10,10,10;
+  --paper-rgb:250,250,248;
+  --accent-rgb:0,47,167;
+  --accent-on-rgb:255,255,255;
+  --accent-on-text:#ffffff;
+  --accent-on-text-rgb:255,255,255;
+  color-scheme:light;
+}
+[data-theme="lemon"]{
+  --paper:#fafaf8;
+  --paper-2:#f0f0ee;
+  --ink:#0a0a0a;
+  --muted:#737373;
+  --grey-1:#f0f0ee;
+  --grey-2:#d4d4d2;
+  --grey-3:#737373;
+  --accent:#FFD500;
+  --accent-on:#0a0a0a;
+  --accent-ink:#7a5f00;
+  --accent-bright:#FFE34D;
+  --accent-deep:#5e4900;
+  --accent-display:#7a5f00;
+  --accent-ink-inverse:#FFE34D;
+  --accent-soft:#fbf6e1;
+  --text-primary:#0a0a0a;
+  --text-body:#252524;
+  --text-secondary:#525252;
+  --text-helper:#737373;
+  --text-placeholder:#a3a3a3;
+  --text-on-color:#0a0a0a;
+  --line-strong:#a3a3a3;
+  --line:#d4d4d2;
+  --line-subtle:#e0e0e0;
+  --ink-rgb:10,10,10;
+  --paper-rgb:250,250,248;
+  --accent-rgb:255,213,0;
+  --accent-on-rgb:10,10,10;
+  --accent-on-text:#0a0a0a;
+  --accent-on-text-rgb:10,10,10;
+  color-scheme:light;
+}
+[data-theme="lemon-green"]{
+  --paper:#fafaf8;
+  --paper-2:#f0f0ee;
+  --ink:#0a0a0a;
+  --muted:#737373;
+  --grey-1:#f0f0ee;
+  --grey-2:#d4d4d2;
+  --grey-3:#737373;
+  --accent:#C5E803;
+  --accent-on:#0a0a0a;
+  --accent-ink:#4a6400;
+  --accent-bright:#D4F040;
+  --accent-deep:#3a5000;
+  --accent-display:#4a6400;
+  --accent-ink-inverse:#D4F040;
+  --accent-soft:#f2f8e1;
+  --text-primary:#0a0a0a;
+  --text-body:#252524;
+  --text-secondary:#525252;
+  --text-helper:#737373;
+  --text-placeholder:#a3a3a3;
+  --text-on-color:#0a0a0a;
+  --line-strong:#a3a3a3;
+  --line:#d4d4d2;
+  --line-subtle:#e0e0e0;
+  --ink-rgb:10,10,10;
+  --paper-rgb:250,250,248;
+  --accent-rgb:197,232,3;
+  --accent-on-rgb:10,10,10;
+  --accent-on-text:#0a0a0a;
+  --accent-on-text-rgb:10,10,10;
+  color-scheme:light;
+}
+[data-theme="safety-orange"]{
+  --paper:#fafaf8;
+  --paper-2:#f0f0ee;
+  --ink:#0a0a0a;
+  --muted:#737373;
+  --grey-1:#f0f0ee;
+  --grey-2:#d4d4d2;
+  --grey-3:#737373;
+  --accent:#FF6B35;
+  --accent-on:#ffffff;
+  --accent-ink:#c2410c;
+  --accent-bright:#FF9A6C;
+  --accent-deep:#9a3409;
+  --accent-display:#FF6B35;
+  --accent-ink-inverse:#FF9A6C;
+  --accent-soft:#fee8de;
+  --text-primary:#0a0a0a;
+  --text-body:#252524;
+  --text-secondary:#525252;
+  --text-helper:#737373;
+  --text-placeholder:#a3a3a3;
+  --text-on-color:#ffffff;
+  --line-strong:#a3a3a3;
+  --line:#d4d4d2;
+  --line-subtle:#e0e0e0;
+  --ink-rgb:10,10,10;
+  --paper-rgb:250,250,248;
+  --accent-rgb:255,107,53;
+  --accent-on-rgb:255,255,255;
+  --accent-on-text:#0a0a0a;
+  --accent-on-text-rgb:10,10,10;
+  color-scheme:light;
+}
+
+:root{
+  --fs-display:3.4rem;
+  --fw-display:200;
+  --lh-display:1.08;
+  --ls-display:-.03em;
+  --ff-display:var(--font-display);
+  --fst-display:normal;
+  --tt-display:none;
+  --fs-heading:1.8rem;
+  --fw-heading:200;
+  --lh-heading:1.2;
+  --ls-heading:-.015em;
+  --ff-heading:var(--font-sans);
+  --fst-heading:normal;
+  --tt-heading:none;
+  --fs-subhead:1.05rem;
+  --fw-subhead:500;
+  --lh-subhead:1.3;
+  --ls-subhead:0;
+  --ff-subhead:var(--font-sans);
+  --fst-subhead:normal;
+  --tt-subhead:none;
+  --fs-lead:1.05rem;
+  --fw-lead:400;
+  --lh-lead:1.6;
+  --ls-lead:0;
+  --ff-lead:var(--font-sans);
+  --fst-lead:normal;
+  --tt-lead:none;
+  --fs-body:1.0625rem;
+  --fw-body:400;
+  --lh-body:1.8;
+  --ls-body:0;
+  --ff-body:var(--font-sans);
+  --fst-body:normal;
+  --tt-body:none;
+  --fs-small:0.92rem;
+  --fw-small:400;
+  --lh-small:1.6;
+  --ls-small:0;
+  --ff-small:var(--font-sans);
+  --fst-small:normal;
+  --tt-small:none;
+  --fs-caption:0.75rem;
+  --fw-caption:400;
+  --lh-caption:1.55;
+  --ls-caption:0;
+  --ff-caption:var(--font-sans);
+  --fst-caption:normal;
+  --tt-caption:none;
+  --fs-label:0.875rem;
+  --fw-label:500;
+  --lh-label:1.3;
+  --ls-label:.14em;
+  --ff-label:var(--font-mono);
+  --fst-label:normal;
+  --tt-label:uppercase;
+  --fs-meta:0.75rem;
+  --fw-meta:500;
+  --lh-meta:1.3;
+  --ls-meta:.14em;
+  --ff-meta:var(--font-mono);
+  --fst-meta:normal;
+  --tt-meta:uppercase;
+  --fs-quote:2rem;
+  --fw-quote:300;
+  --lh-quote:1.45;
+  --ls-quote:-.02em;
+  --ff-quote:var(--font-sans);
+  --fst-quote:normal;
+  --tt-quote:none;
+  --fs-num-xl:3rem;
+  --fw-num-xl:800;
+  --lh-num-xl:0.88;
+  --ls-num-xl:-.04em;
+  --ff-num-xl:var(--font-display);
+  --fst-num-xl:normal;
+  --tt-num-xl:none;
+  --fs-display-zh:3.4rem;
+  --fw-display-zh:200;
+  --lh-display-zh:1.08;
+  --ls-display-zh:-.03em;
+  --ff-display-zh:var(--font-display);
+  --fst-display-zh:normal;
+  --tt-display-zh:none;
+  --fs-title:3.4rem;
+  --fw-title:200;
+  --lh-title:1.08;
+  --ls-title:-.03em;
+  --ff-title:var(--font-display);
+  --fst-title:normal;
+  --tt-title:none;
+  --fs-title-zh:3.4rem;
+  --fw-title-zh:200;
+  --lh-title-zh:1.08;
+  --ls-title-zh:-.03em;
+  --ff-title-zh:var(--font-display);
+  --fst-title-zh:normal;
+  --tt-title-zh:none;
+  --fs-num-l:3rem;
+  --fw-num-l:800;
+  --lh-num-l:0.88;
+  --ls-num-l:-.04em;
+  --ff-num-l:var(--font-display);
+  --fst-num-l:normal;
+  --tt-num-l:none;
+  --fs-num-m:3rem;
+  --fw-num-m:800;
+  --lh-num-m:0.88;
+  --ls-num-m:-.04em;
+  --ff-num-m:var(--font-display);
+  --fst-num-m:normal;
+  --tt-num-m:none;
+  --canvas-container:1200px;
+  --canvas-margin:80px;
+  --canvas-gutter:20px;
+  --canvas-measure:calc(32 * 1.0625rem);
+  --canvas-wide:800px;
+  --canvas-rail:200px;
+  --canvas-rail-gap:40px;
+}
+.gz-t-display{font-family:var(--ff-display);font-size:var(--fs-display);font-weight:var(--fw-display);line-height:var(--lh-display);letter-spacing:var(--ls-display);font-style:var(--fst-display);text-transform:var(--tt-display)}
+.gz-t-heading{font-family:var(--ff-heading);font-size:var(--fs-heading);font-weight:var(--fw-heading);line-height:var(--lh-heading);letter-spacing:var(--ls-heading);font-style:var(--fst-heading);text-transform:var(--tt-heading)}
+.gz-t-subhead{font-family:var(--ff-subhead);font-size:var(--fs-subhead);font-weight:var(--fw-subhead);line-height:var(--lh-subhead);letter-spacing:var(--ls-subhead);font-style:var(--fst-subhead);text-transform:var(--tt-subhead)}
+.gz-t-lead{font-family:var(--ff-lead);font-size:var(--fs-lead);font-weight:var(--fw-lead);line-height:var(--lh-lead);letter-spacing:var(--ls-lead);font-style:var(--fst-lead);text-transform:var(--tt-lead)}
+.gz-t-body{font-family:var(--ff-body);font-size:var(--fs-body);font-weight:var(--fw-body);line-height:var(--lh-body);letter-spacing:var(--ls-body);font-style:var(--fst-body);text-transform:var(--tt-body)}
+.gz-t-small{font-family:var(--ff-small);font-size:var(--fs-small);font-weight:var(--fw-small);line-height:var(--lh-small);letter-spacing:var(--ls-small);font-style:var(--fst-small);text-transform:var(--tt-small)}
+.gz-t-caption{font-family:var(--ff-caption);font-size:var(--fs-caption);font-weight:var(--fw-caption);line-height:var(--lh-caption);letter-spacing:var(--ls-caption);font-style:var(--fst-caption);text-transform:var(--tt-caption)}
+.gz-t-label{font-family:var(--ff-label);font-size:var(--fs-label);font-weight:var(--fw-label);line-height:var(--lh-label);letter-spacing:var(--ls-label);font-style:var(--fst-label);text-transform:var(--tt-label)}
+.gz-t-meta{font-family:var(--ff-meta);font-size:var(--fs-meta);font-weight:var(--fw-meta);line-height:var(--lh-meta);letter-spacing:var(--ls-meta);font-style:var(--fst-meta);text-transform:var(--tt-meta)}
+.gz-t-quote{font-family:var(--ff-quote);font-size:var(--fs-quote);font-weight:var(--fw-quote);line-height:var(--lh-quote);letter-spacing:var(--ls-quote);font-style:var(--fst-quote);text-transform:var(--tt-quote)}
+.gz-t-num-xl{font-family:var(--ff-num-xl);font-size:var(--fs-num-xl);font-weight:var(--fw-num-xl);line-height:var(--lh-num-xl);letter-spacing:var(--ls-num-xl);font-style:var(--fst-num-xl);text-transform:var(--tt-num-xl)}
+.gz-t-display-zh{font-family:var(--ff-display-zh);font-size:var(--fs-display-zh);font-weight:var(--fw-display-zh);line-height:var(--lh-display-zh);letter-spacing:var(--ls-display-zh);font-style:var(--fst-display-zh);text-transform:var(--tt-display-zh)}
+.gz-t-title{font-family:var(--ff-title);font-size:var(--fs-title);font-weight:var(--fw-title);line-height:var(--lh-title);letter-spacing:var(--ls-title);font-style:var(--fst-title);text-transform:var(--tt-title)}
+.gz-t-title-zh{font-family:var(--ff-title-zh);font-size:var(--fs-title-zh);font-weight:var(--fw-title-zh);line-height:var(--lh-title-zh);letter-spacing:var(--ls-title-zh);font-style:var(--fst-title-zh);text-transform:var(--tt-title-zh)}
+.gz-t-num-l{font-family:var(--ff-num-l);font-size:var(--fs-num-l);font-weight:var(--fw-num-l);line-height:var(--lh-num-l);letter-spacing:var(--ls-num-l);font-style:var(--fst-num-l);text-transform:var(--tt-num-l)}
+.gz-t-num-m{font-family:var(--ff-num-m);font-size:var(--fs-num-m);font-weight:var(--fw-num-m);line-height:var(--lh-num-m);letter-spacing:var(--ls-num-m);font-style:var(--fst-num-m);text-transform:var(--tt-num-m)}
+
+:lang(zh){line-break:strict;text-spacing-trim:normal;text-autospace:normal;overflow-wrap:break-word}
+:lang(zh) .gz-prose em:not(:lang(en)){font-style:normal;text-emphasis:filled dot;text-emphasis-position:under right}
+.gz-tnum{font-variant-numeric:tabular-nums}
+
+/* 歸藏设计系统 · 共享组件
+ *
+ * 一份结构，三种介质：根节点 <html data-family="magazine|swiss" data-medium="slide|card|page">。
+ * 这里只管布局、颜色和间距；字号、字重、行高一律由 gz-t-<角色> 类提供，
+ * 所以同一个组件放进 PPT、卡片、网页会自动换成各自的字号。
+ * 颜色只用语义 token（--text-* / --line-* / --accent*），换主题不需要改组件。
+ */
+
+/* ---------- 家族差异 ---------- */
+/* 单张卡片 / 单页换主题（[data-theme]）或反色（[data-surface]）时，线条变量要在那一层重新计算，否则沿用根节点的颜色 */
+[data-family="magazine"], [data-family="magazine"] [data-theme], [data-family="magazine"] [data-surface] { --img-pos: center top; --rule: 1px solid var(--line-strong); --rule-strong: 1px solid var(--line-strong) }
+[data-family="swiss"], [data-family="swiss"] [data-theme], [data-family="swiss"] [data-surface] { --img-pos: center center; --rule: 1px solid var(--line); --rule-strong: 2px solid var(--ink) }
+
+/* ---------- 表面：反色块里文字角色跟着换 ---------- */
+[data-surface="ink"] {
+  background: var(--ink); color: var(--paper);
+  --text-primary: var(--paper); --text-body: rgba(var(--paper-rgb), .86); --text-secondary: rgba(var(--paper-rgb), .72);
+  --text-helper: rgba(var(--paper-rgb), .62); --line: rgba(var(--paper-rgb), .22); --line-strong: rgba(var(--paper-rgb), .45);
+  --accent-ink: var(--accent-ink-inverse); --accent-display: var(--accent-ink-inverse); --rule-strong: 2px solid var(--paper);
+}
+[data-family="magazine"] [data-surface="ink"], [data-family="magazine"][data-surface="ink"] { --rule-strong: 1px solid rgba(var(--paper-rgb), .45) }
+[data-surface="accent"] {
+  background: var(--accent); color: var(--accent-on);
+  --text-primary: var(--accent-on); --text-body: rgba(var(--accent-on-rgb), .88); --text-secondary: rgba(var(--accent-on-rgb), .78);
+  --text-helper: rgba(var(--accent-on-rgb), .7); --line: rgba(var(--accent-on-rgb), .3); --line-strong: rgba(var(--accent-on-rgb), .55);
+  --accent-ink: var(--accent-on); --accent-display: var(--accent-on); --rule-strong: 2px solid var(--accent-on);
+}
+[data-surface="paper-2"] { background: var(--paper-2) }
+
+/* 强调色文字：小字用 accent-ink，大字 / 大数字用 accent-display（浅色强调色在纸上会自动加深；反色块里自动切换） */
+.gz-c-accent { color: var(--accent-ink) }
+.gz-c-accent-display { color: var(--accent-display) }
+
+/* ---------- 页眉页脚 chrome ---------- */
+.gz-chrome { display: flex; justify-content: space-between; align-items: baseline; gap: var(--sp-6); color: var(--text-helper); border-top: var(--rule); padding-top: var(--sp-4) }
+.gz-chrome[data-pos="top"] { border-top: 0; border-bottom: var(--rule); padding: 0 0 var(--sp-4) }
+.gz-chrome__group { display: flex; gap: var(--sp-5); min-width: 0 }
+.gz-chrome__accent { color: var(--accent-ink) }
+
+/* ---------- 封面 cover ---------- */
+.gz-cover { display: flex; flex-direction: column; gap: var(--sp-6); color: var(--text-primary) }
+.gz-cover__kicker { color: var(--text-helper) }
+[data-family="swiss"] .gz-cover__kicker { color: var(--accent-ink) }
+.gz-cover__body { width: 100%; container-type: inline-size }
+/* 标题按最长一行的字数自动收字号：--chars 由 components/render.mjs 算好写进 style；手写时填最长一行的字数（中文 1、西文约 0.56）。上限仍是 token 定的展示字号 */
+.gz-cover__title { margin: 0; font-size: min(var(--fs-display-zh), calc(100cqi / var(--chars, 1) * .94)) }
+.gz-cover__rule { width: 96px; height: 0; border-top: 2px solid var(--accent) }
+[data-family="swiss"] .gz-cover__rule { border-top-width: 3px }
+.gz-cover__sub { margin: 0; color: var(--text-body); max-width: 32em }
+.gz-cover__meta { margin-top: auto }
+/* 幻灯片、卡片：封面撑满画布，标题压在下半部 */
+[data-medium="slide"] .gz-cover, [data-medium="card"] .gz-cover { height: 100% }
+[data-medium="slide"] .gz-cover__body, [data-medium="card"] .gz-cover__body { margin-top: auto; display: flex; flex-direction: column; gap: var(--sp-7) }
+[data-medium="slide"] .gz-cover__meta, [data-medium="card"] .gz-cover__meta { margin-top: var(--sp-10) }
+/* 网页：杂志风居中，瑞士风左对齐 */
+[data-medium="page"] .gz-cover { padding: var(--sp-11) 0 var(--sp-9); border-bottom: var(--rule) }
+[data-medium="page"] .gz-cover__body { display: flex; flex-direction: column; gap: var(--sp-6) }
+[data-medium="page"][data-family="magazine"] .gz-cover { align-items: center; text-align: center }
+[data-medium="page"][data-family="magazine"] .gz-cover__body { align-items: center }
+[data-medium="page"] .gz-cover__meta { margin-top: var(--sp-6); border-top: 0; padding-top: 0; justify-content: center }
+[data-medium="page"][data-family="swiss"] .gz-cover__meta { justify-content: flex-start }
+
+/* ---------- 大数字 stat ---------- */
+.gz-stats { display: grid; grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); gap: var(--sp-9) var(--sp-7) }
+.gz-stats[data-count="1"] { --cols: 1 } .gz-stats[data-count="2"] { --cols: 2 } .gz-stats[data-count="4"] { --cols: 4 }
+[data-medium="card"] .gz-stats { --cols: 2 }
+[data-medium="card"] .gz-stats[data-count="1"], [data-medium="card"] .gz-stats[data-count="3"] { --cols: 1 }
+.gz-stat { display: flex; flex-direction: column; gap: var(--sp-4); border-top: var(--rule-strong); padding-top: var(--sp-5); min-width: 0 }
+.gz-stat__label { color: var(--text-helper) }
+.gz-stat__value { display: flex; align-items: baseline; gap: .06em; font-variant-numeric: tabular-nums lining-nums; white-space: nowrap }
+.gz-stat__unit { font-size: .4em; font-weight: 500; letter-spacing: 0; color: var(--text-secondary) }
+.gz-stat.is-accent .gz-stat__num { color: var(--accent-ink) }
+.gz-stat__note { margin: 0; color: var(--text-secondary); max-width: 24em }
+[data-medium="card"] .gz-stats[data-count="3"] .gz-stat { display: grid; grid-template-columns: auto 1fr; align-items: end; column-gap: var(--sp-7) }
+[data-medium="card"] .gz-stats[data-count="3"] .gz-stat__label { grid-column: 1 / -1 }
+[data-medium="card"] .gz-stats[data-count="3"] .gz-stat__note { padding-bottom: .6em }
+
+/* ---------- 引言 quote ---------- */
+.gz-quote { margin: 0; display: flex; flex-direction: column; gap: var(--sp-7) }
+.gz-quote__text { margin: 0; color: var(--text-primary); text-wrap: balance }
+.gz-quote__text p { margin: 0; text-wrap: balance }
+[data-family="magazine"] .gz-quote__text::before { content: "\201C"; display: block; font-family: var(--font-display); font-style: normal; color: var(--accent); font-size: 1.8em; line-height: 1; height: .55em }
+[data-family="swiss"] .gz-quote { border-top: var(--rule-strong); padding-top: var(--sp-7) }
+.gz-quote__source { color: var(--text-helper) }
+[data-medium="page"][data-family="magazine"] .gz-quote { align-items: center; text-align: center; padding: var(--sp-9) 0 }
+
+/* ---------- 流程 process：幻灯片 / 网页横排，卡片竖排 ---------- */
+.gz-process { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); gap: var(--sp-7) }
+.gz-process__step { display: flex; flex-direction: column; gap: var(--sp-4); border-top: var(--rule-strong); padding-top: var(--sp-5); min-width: 0 }
+.gz-process__nb { color: var(--accent-ink) }
+.gz-process__title { margin: 0 }
+.gz-process__desc { margin: 0; color: var(--text-secondary) }
+[data-medium="card"] .gz-process { grid-template-columns: 1fr; gap: 0; border-bottom: var(--rule) }
+[data-medium="card"] .gz-process__step { display: grid; grid-template-columns: 112px minmax(0, 1fr); column-gap: var(--sp-6); row-gap: var(--sp-3); padding: var(--sp-7) 0 }
+[data-medium="card"] .gz-process__step + .gz-process__step { border-top: var(--rule) }
+[data-medium="card"] .gz-process__nb { grid-row: span 2 }
+[data-medium="page"] .gz-process { --n: 2; row-gap: var(--sp-8) }
+
+/* ---------- 对比 compare：左右分栏，卡片上下叠 ---------- */
+.gz-compare { display: grid; grid-template-columns: minmax(0, 1fr) 1px minmax(0, 1fr); gap: 0 var(--sp-9) }
+.gz-compare__rule { background: var(--line-strong) }
+.gz-compare__side { display: flex; flex-direction: column; gap: var(--sp-5); min-width: 0 }
+.gz-compare__tag { color: var(--text-helper) }
+.gz-compare__side[data-side="after"] .gz-compare__tag { color: var(--accent-ink) }
+.gz-compare__title { margin: 0 }
+.gz-compare__side[data-side="before"] .gz-compare__title { color: var(--text-secondary) }
+.gz-compare__desc { margin: 0; color: var(--text-secondary) }
+.gz-compare__list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: var(--sp-3); color: var(--text-body) }
+.gz-compare__list li { padding-left: 1.2em; position: relative }
+.gz-compare__list li::before { content: ""; position: absolute; left: 0; top: .72em; width: .5em; border-top: 1px solid currentColor }
+[data-family="swiss"] .gz-compare__side[data-side="after"][data-surface] { padding: var(--sp-8) }
+[data-medium="card"] .gz-compare { grid-template-columns: 1fr; gap: var(--sp-8) 0 }
+[data-medium="card"] .gz-compare__rule { height: 1px }
+
+/* ---------- 图框 figure：照片 cover 裁切，截图 contain 放在底台上 ---------- */
+.gz-figure { margin: 0; display: flex; flex-direction: column; gap: var(--sp-4); min-width: 0 }
+.gz-figure__well { position: relative; aspect-ratio: var(--ratio, 16 / 10); overflow: hidden; background: var(--paper-2) }
+.gz-figure__well > img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--img-pos) }
+.gz-figure[data-ratio="16x9"] { --ratio: 16 / 9 } .gz-figure[data-ratio="16x10"] { --ratio: 16 / 10 } .gz-figure[data-ratio="4x3"] { --ratio: 4 / 3 }
+.gz-figure[data-ratio="3x2"] { --ratio: 3 / 2 } .gz-figure[data-ratio="1x1"] { --ratio: 1 } .gz-figure[data-ratio="3x4"] { --ratio: 3 / 4 } .gz-figure[data-ratio="21x9"] { --ratio: 21 / 9 }
+.gz-figure[data-kind="screenshot"] .gz-figure__well { display: flex; align-items: center; justify-content: center; padding: var(--inset, var(--sp-8)) }
+.gz-figure[data-kind="screenshot"] .gz-figure__well > img { width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain; border-radius: var(--radius-sm); box-shadow: 0 0 0 1px var(--line) }
+[data-family="magazine"] .gz-figure[data-kind="screenshot"] .gz-figure__well > img { box-shadow: 0 0 0 1px var(--line), 0 18px 40px -24px rgba(var(--ink-rgb), .45) }
+[data-family="swiss"] .gz-figure[data-kind="screenshot"] .gz-figure__well { background: var(--grey-1); border-top: 3px solid var(--accent) }
+[data-family="swiss"] .gz-figure[data-kind="screenshot"] .gz-figure__well > img { border-radius: 0 }
+.gz-figure__cap { color: var(--text-helper); display: flex; gap: var(--sp-4) }
+.gz-figure__idx { color: var(--accent-ink); flex: none }
+
+/* ---------- 图片网格 gallery ---------- */
+.gz-gallery { display: grid; grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); gap: var(--sp-7) var(--sp-6) }
+[data-medium="card"] .gz-gallery { --cols: 2 }
+[data-medium="card"] .gz-gallery[data-count="3"] > :first-child { grid-column: 1 / -1; --ratio: 16 / 9 }
+
+/* ---------- 条目清单 ledger ---------- */
+.gz-ledger { list-style: none; margin: 0; padding: 0; border-top: var(--rule-strong) }
+.gz-ledger__row { display: grid; grid-template-columns: var(--nb-w, 3.2em) minmax(0, 1fr) auto; column-gap: var(--sp-6); align-items: baseline; padding: var(--sp-6) 0; border-bottom: var(--rule) }
+.gz-ledger__nb { color: var(--accent-ink) }
+.gz-ledger__title { margin: 0 }
+.gz-ledger__note { margin: var(--sp-2) 0 0; color: var(--text-secondary) }
+.gz-ledger__value { color: var(--text-helper); text-align: right; white-space: nowrap }
+[data-medium="card"] .gz-ledger__row { --nb-w: 72px; padding: var(--sp-7) 0 }
+
+/* 歸藏设计系统 · 纹理与特效图层（纯 CSS，颜色全部来自 token）
+ * 来源：PPT 瑞士风 .dots / .dot-mat / .ring-mat / .cross-mat / .hatch，卡片杂志风 .grain / .paper-wash。
+ */
+
+/* 特效画布：铺满父容器、在内容下面、不挡点击。父容器需要 position: relative */
+.gz-effect { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; z-index: 0 }
+.gz-layer-content { position: relative; z-index: 1 }
+
+/* 点阵：前景色画点，跟随所在表面的文字色 */
+.gz-dots      { background-image: radial-gradient(currentColor 1px, transparent 1.2px); background-size: 12px 12px; opacity: .18 }
+.gz-dots-fine { background-image: radial-gradient(currentColor .8px, transparent 1px); background-size: 8px 8px; opacity: .14 }
+.gz-dots-bold { background-image: radial-gradient(currentColor 1.4px, transparent 1.6px); background-size: 18px 18px; opacity: .22 }
+
+.gz-dot-mat         { --mat: 14px; background-image: radial-gradient(currentColor 1.4px, transparent 1.6px); background-size: var(--mat) var(--mat); opacity: .5 }
+.gz-dot-mat.is-lg   { --mat: 22px } .gz-dot-mat.is-xl { --mat: 34px }
+.gz-dot-mat.is-dense{ --mat: 9px; opacity: .62 }
+.gz-ring-mat        { --mat: 18px; background-image: radial-gradient(circle, transparent 2px, currentColor 2px, currentColor 2.7px, transparent 2.9px); background-size: var(--mat) var(--mat); opacity: .55 }
+.gz-ring-mat.is-lg  { --mat: 28px }
+.gz-cross-mat       { --mat: 22px; background: currentColor; opacity: .42;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22'%3E%3Cpath d='M8 8l6 6M14 8l-6 6' stroke='%23000' stroke-width='1.4'/%3E%3C/svg%3E") 0 0 / var(--mat) var(--mat);
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22'%3E%3Cpath d='M8 8l6 6M14 8l-6 6' stroke='%23000' stroke-width='1.4'/%3E%3C/svg%3E") 0 0 / var(--mat) var(--mat) }
+.gz-cross-mat.is-lg { --mat: 32px }
+.gz-hatch           { background-image: repeating-linear-gradient(135deg, currentColor 0 1px, transparent 1px 8px); opacity: .55 }
+
+/* 纸张颗粒与墨色晕染：杂志风卡片的「氛围层」，叠在特效画布上、内容下 */
+.gz-grain      { position: absolute; inset: 0; pointer-events: none; z-index: 0; mix-blend-mode: multiply; opacity: .35;
+                 background-image: radial-gradient(rgba(0,0,0,.045) 1px, transparent 1px); background-size: 3px 3px }
+[data-scheme="dark"] .gz-grain, .gz-grain.is-dark { mix-blend-mode: screen; opacity: .26; background-image: radial-gradient(rgba(255,244,214,.10) 1px, transparent 1px) }
+.gz-paper-wash { position: absolute; inset: 0; pointer-events: none; z-index: 0;
+                 background: linear-gradient(180deg, rgba(var(--ink-rgb), .02), rgba(var(--ink-rgb), .05) 60%, rgba(var(--ink-rgb), .08)) }
+.gz-ink-vignette { position: absolute; inset: 0; pointer-events: none; z-index: 0;
+                 background: radial-gradient(circle at 18% 12%, rgba(var(--ink-rgb), .10), transparent 34%), radial-gradient(circle at 82% 80%, rgba(var(--accent-rgb), .10), transparent 38%) }
+
+/* PPT 杂志风：WebGL 背景上的纸 / 墨蒙版，保证文字可读（原 .slide.light/.dark::before） */
+.gz-veil       { position: absolute; inset: 0; pointer-events: none; z-index: 0; backdrop-filter: blur(3px); background: rgba(var(--paper-rgb), .78) }
+.gz-veil.is-ink{ background: rgba(var(--ink-rgb), .78) }
+.gz-veil.is-hero { backdrop-filter: none; background: rgba(var(--paper-rgb), .16) }
+.gz-veil.is-hero.is-ink { background: rgba(var(--ink-rgb), .12) }
+
+@media (prefers-reduced-motion: reduce) { .gz-effect { animation: none } }
+
+/* GZ:TOKENS:END */
+</style><style>
+.rec-row.is-pick{background:transparent!important;padding-left:0!important;padding-right:0!important}.row-pick{display:inline-block!important;margin:0 0 0 6px!important;padding:2px 5px;background:var(--orange-soft);color:var(--orange);font-size:10px!important;vertical-align:middle}.rec-model-choice b{font-size:15px!important}
+
+.budget-context{display:flex;justify-content:space-between;gap:20px;padding:12px 0 18px;font-size:12px;color:var(--sub)}.budget-context strong{color:var(--text)}.best-picks{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 14px}.pick{padding:18px;background:var(--soft);border-top:3px solid var(--text);min-width:0}.pick.quality{background:var(--orange-soft);border-top-color:var(--orange)}.pick-tag{font-size:12px;font-weight:700;margin-bottom:8px;display:flex;justify-content:space-between}.quality .pick-tag{color:var(--orange)}.pick-model{font-size:22px;line-height:1.35;margin:0 0 5px;font-weight:650}.pick-effort{font-size:11px;color:var(--sub);margin:0 0 12px}.pick-reason{font-size:12px;line-height:1.65;color:var(--sub);margin:0}.pick-caveat{font-size:11px;line-height:1.6;color:var(--sub);margin-bottom:10px}.alternatives{margin-top:10px}.alternatives>summary{font-size:12px;margin-bottom:10px}.row-pick{display:block;margin:5px 0;font-size:10px;color:var(--orange);font-weight:600}.rec-row.is-pick{background:var(--orange-soft);padding-left:8px;padding-right:8px}.rec-model-choice+.rec-model-choice{margin-top:9px}.rec-model-choice b{font-size:14px}.pick-action{font-size:11px;text-decoration:none}.rec-row .model{font-size:14px}
+@media(max-width:650px){.best-picks{grid-template-columns:1fr}.pick{padding:15px}.pick-model{font-size:22px}.budget-context{display:block;font-size:11px}.budget-context span{display:block;margin-top:5px}.pick-reason{font-size:12px}}
+
+.examples-label{display:flex;justify-content:space-between;gap:10px;font-size:13px;font-weight:600;margin:2px 0 10px}.examples-label span{font-size:11px;color:var(--sub);font-weight:400}.concrete-examples{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:22px}.example{padding:14px 12px;background:var(--soft);border:0;border-bottom:3px solid transparent;text-align:left;display:flex;flex-direction:column;align-items:start;gap:9px}.example[aria-pressed="true"]{background:var(--orange-soft);border-bottom-color:var(--orange)}.example b{font-size:12px;color:var(--orange)}.example q{quotes:none;font-size:13px;line-height:1.7;display:block}.example small{font-size:11px;color:var(--sub);line-height:1.6;margin-top:auto}.example:hover{outline:1px solid var(--orange)}.clear-test{margin-top:16px;padding:16px 20px;background:var(--soft);font-size:13px;color:var(--sub)}.clear-test strong{color:var(--text)}
+@media(max-width:650px){.concrete-examples{grid-template-columns:1fr}.example{gap:5px;padding:12px}.example q{font-size:13px}.example small{font-size:11px}.examples-label{flex-wrap:wrap}.clear-test{font-size:12px;padding:15px}.scenario-rule{padding-bottom:8px}}
+:root{--canvas:#edf0f2;--surface:#f8f9fa;--soft:#e2e6e9;--text:#22262a;--sub:#57616a;--stroke:#c8cfd4;--orange:#d44a17;--orange-fill:#ef5720;--orange-soft:#fbe5dc;--inverse:#faf9f7;color-scheme:light}
+:root[data-mode="dark"]{--canvas:#171b1e;--surface:#22282d;--soft:#30383e;--text:#edf0f2;--sub:#b3bec5;--stroke:#4b565f;--orange:#ff956a;--orange-fill:#f77a46;--orange-soft:#412f27;--inverse:#1c2023;color-scheme:dark}
+@media(prefers-color-scheme:dark){:root:not([data-mode="light"]){--canvas:#171b1e;--surface:#22282d;--soft:#30383e;--text:#edf0f2;--sub:#b3bec5;--stroke:#4b565f;--orange:#ff956a;--orange-fill:#f77a46;--orange-soft:#412f27;--inverse:#1c2023;color-scheme:dark}}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:88px}body{margin:0;background:var(--canvas);color:var(--text);font:16px/1.65 'Helvetica Neue','PingFang SC','Microsoft YaHei',sans-serif}button,input,select{font:inherit}button,a,input,summary{touch-action:manipulation}button{cursor:pointer}a{color:var(--orange);text-underline-offset:4px}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--orange);outline-offset:4px}button{color:inherit}p{margin:0 0 12px}h1,h2,h3{margin:0;line-height:1.25;font-weight:600}h2{font-size:30px}h3{font-size:21px}.wrap{max-width:1240px;margin:auto;padding:0 44px}.mast{border-bottom:1px solid var(--stroke);height:72px;display:flex;align-items:center;justify-content:space-between;gap:15px}.brand{font-weight:700;font-size:18px}.brand span{color:var(--orange);font-size:25px;margin-right:10px}.mastnav{display:flex;gap:22px;align-items:center;font-size:14px}.mastnav a{color:var(--sub);text-decoration:none}.plain{border:1px solid var(--stroke);background:transparent;padding:7px 12px;font-size:13px}.intro{display:grid;grid-template-columns:1.5fr 1fr;gap:50px;align-items:end;padding:44px 0 30px}.intro h1{font-size:clamp(34px,4.7vw,61px);letter-spacing:-1.2px;line-height:1.18}.intro h1 span{color:var(--orange)}.intro p{font-size:16px;color:var(--sub);max-width:35em;margin:0}.date{font-size:12px;color:var(--sub);margin:15px 0 0}.console{background:var(--surface);display:grid;grid-template-columns:282px 1fr;min-height:525px}.chooser{padding:24px;background:var(--soft)}.smallcap{font-size:13px;font-weight:600;color:var(--sub);display:flex;justify-content:space-between;margin-bottom:16px}.taskgrid{display:grid;gap:5px}.task{display:grid;grid-template-columns:32px 1fr 15px;align-items:center;text-align:left;border:0;background:transparent;padding:11px 10px;line-height:1.35;min-height:48px;transition:background .15s}.task:hover{background:var(--surface)}.task[aria-pressed="true"]{background:var(--orange-fill);color:#1c2023;font-weight:700}.task .sym{font-size:21px;font-weight:400}.task .arr{opacity:.6}.chooser-foot{font-size:12px;color:var(--sub);margin:18px 0 0}.recommend{padding:26px 30px 20px;min-width:0}.recommend-top{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:17px}.efforts{display:flex;gap:2px;padding:3px;background:var(--soft)}.efforts button{font-size:12px;white-space:nowrap;border:0;background:transparent;padding:7px 10px}.efforts button[aria-pressed="true"]{background:var(--text);color:var(--inverse)}.case{font-size:14px;color:var(--sub);margin-bottom:10px}.scenario-rule{font-size:16px;min-height:50px;padding:12px 0 14px;max-width:none}.rec-head,.rec-row{display:grid;grid-template-columns:95px 1.12fr 1fr;gap:12px;align-items:center}.rec-head{font-size:11px;color:var(--sub);padding:7px 0}.rec-row{padding:13px 0;min-height:65px;border-top:1px solid var(--stroke)}.vendor{font-size:15px;font-weight:700}.vendor small{display:block;font-size:10px;font-weight:400;color:var(--sub)}.model{font-size:16px;font-weight:650;line-height:1.4}.model small{display:block;font-size:11px;color:var(--sub);font-weight:400;margin-top:3px}.why{font-size:12px;color:var(--sub);line-height:1.5}.rec-note{font-size:11px;color:var(--sub);margin:12px 0 0}.actionbar{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin:20px 0 0;font-size:12px;color:var(--sub)}.actionbar button{border:0;padding:9px 14px;background:var(--text);color:var(--inverse);font-size:12px}.section-top{display:flex;justify-content:space-between;align-items:end;gap:20px;margin:58px 0 24px}.section-top p{color:var(--sub);font-size:14px;max-width:35em;margin:0}.three{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.rule{padding:22px 24px;background:var(--surface);min-height:155px}.rule .big{font-size:37px;font-weight:300;color:var(--orange);line-height:1}.rule h3{font-size:19px;margin:12px 0 6px}.rule p{color:var(--sub);font-size:13px;margin:0}.calc{margin:0;background:var(--surface);display:grid;grid-template-columns:1fr 1.2fr}.controls{padding:27px;background:var(--soft)}.presets{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:24px}.presets button{background:var(--surface);border:0;padding:6px 9px;font-size:12px}.presets button:hover{color:var(--orange)}.control{margin:17px 0}.control label{display:flex;justify-content:space-between;font-size:13px;gap:10px}.control output{font-weight:700;font-variant-numeric:tabular-nums;color:var(--orange)}input[type=range]{width:100%;accent-color:var(--orange-fill);margin:10px 0;cursor:pointer}.calc-right{padding:27px 30px}.calc-kicker{font-size:11px;color:var(--sub);margin-bottom:14px}.barbox{margin:18px 0 22px}.bar-top{display:flex;justify-content:space-between;gap:12px;font-size:14px}.bar-top strong{font:600 20px/1.3 ui-monospace,'SFMono-Regular',monospace}.track{height:26px;display:flex;margin-top:9px;background:var(--soft);overflow:hidden}.bar-input{background:var(--text);transition:width .18s}.bar-output{background:var(--orange-fill);transition:width .18s}.legend{display:flex;gap:20px;font-size:11px;color:var(--sub)}.legend span:before{content:'';display:inline-block;width:9px;height:9px;background:var(--text);margin-right:5px}.legend span+span:before{background:var(--orange-fill)}.verdict{font-size:18px;font-weight:600;margin-top:22px}.verdict-detail{font-size:12px;color:var(--sub);margin-top:7px}details{font-size:12px;color:var(--sub);margin-top:16px}summary{cursor:pointer;color:var(--text)}.rates{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.rates label{font-size:11px;display:flex;justify-content:space-between;align-items:center;gap:8px}.rates input{width:65px;border:1px solid var(--stroke);background:var(--surface);color:var(--text);padding:4px}.formula{font:11px/1.7 ui-monospace,monospace;background:var(--soft);padding:12px;margin-top:12px;overflow-wrap:anywhere}.below-note{font-size:12px;color:var(--sub);margin:14px 0 0}.route{display:grid;grid-template-columns:1fr 28px 1fr 28px 1fr;align-items:stretch;gap:12px}.route article{background:var(--surface);padding:24px}.route .arrow{display:flex;align-items:center;justify-content:center;color:var(--orange);font-size:24px}.route h3{margin-bottom:10px}.route b{font-size:13px;color:var(--orange)}.route p{font-size:13px;color:var(--sub);margin:9px 0 0}.section{margin:52px 0 0;padding:0;max-width:none;color:var(--text)}.section-header{display:flex;align-items:baseline;gap:14px;margin-bottom:22px}.section-number{font:400 13px/1 ui-monospace,monospace;color:var(--orange)}.section h2{font-size:29px}.section h3{font-size:20px;margin:20px 0}.section p{font-size:14px;color:var(--sub);max-width:75em}.section strong{color:var(--text)}.section .table-wrap{width:100%;overflow-x:auto;margin:18px 0;background:var(--surface)}.section table{border-collapse:collapse;width:100%;font-size:13px;text-align:left;line-height:1.65}.section th{background:var(--text);color:var(--inverse);font-size:12px;padding:13px;text-align:left;font-weight:500}.section td{padding:13px;vertical-align:top;border-bottom:1px solid var(--stroke);color:var(--text)}.section tr:last-child td{border:0}.section td:first-child{font-weight:600}.section ul,.section ol{padding-left:20px;font-size:14px;color:var(--sub)}.section li{margin:7px 0}.refs ul{display:grid;grid-template-columns:repeat(2,1fr);list-style:none;padding:0;gap:4px 24px}.refs li{margin:0}.refs a{font-size:12px}.footer{margin:45px 0 0;border-top:1px solid var(--stroke);padding:20px 0 35px;font-size:11px;color:var(--sub);display:flex;justify-content:space-between;gap:20px}.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--text);color:var(--inverse);padding:12px 24px;font-size:13px;z-index:5;max-width:90vw}.toast:empty{display:none}.disclaimer{font-size:12px;color:var(--sub);margin-top:20px}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(min-width:1100px){#s-01{display:none}}
+@media(max-width:900px){.wrap{padding:0 24px}.intro{gap:25px}.intro h1{font-size:44px}.console{grid-template-columns:230px 1fr}.chooser{padding:18px}.recommend{padding:22px}.rec-head,.rec-row{grid-template-columns:80px 1fr}.rec-head div:last-child{display:none}.why{grid-column:2}.rec-row{gap:3px 12px}.calc{grid-template-columns:1fr 1fr}.route{gap:5px}.route article{padding:18px}.section table{font-size:12px}}
+@media(max-width:650px){.wrap{padding:0 18px}.mast{height:62px}.brand{font-size:15px}.mastnav{gap:12px}.mastnav a{display:none}.intro{display:block;padding:30px 0 24px}.intro h1{font-size:38px;letter-spacing:-.5px}.intro p{margin-top:15px;font-size:14px}.date{font-size:11px}.console{display:block}.chooser{padding:18px}.smallcap{margin-bottom:12px}.taskgrid{grid-template-columns:1fr 1fr;gap:5px}.task{font-size:13px;grid-template-columns:24px 1fr 12px;padding:10px 6px;min-height:45px;background:var(--surface)}.task .sym{font-size:18px}.chooser-foot{display:none}.recommend{padding:20px 17px}.recommend-top{align-items:start;gap:10px;flex-wrap:wrap}.recommend h2{font-size:24px}.efforts button{font-size:11px;padding:7px 9px}.case{font-size:12px}.scenario-rule{font-size:14px;min-height:0}.rec-head,.rec-row{grid-template-columns:76px 1fr}.rec-row{padding:12px 0}.vendor{font-size:14px}.model{font-size:15px}.why{font-size:11px}.section-top{margin-top:40px;display:block}.section-top h2{font-size:25px}.section-top p{font-size:12px;margin-top:10px}.three{gap:6px}.rule{padding:16px 11px;min-height:170px}.rule .big{font-size:31px}.rule h3{font-size:16px}.rule p{font-size:11px}.calc{display:block}.controls,.calc-right{padding:21px}.route{display:block}.route article{padding:21px}.route .arrow{height:30px;transform:rotate(90deg)}.section h2{font-size:24px}.section td,.section th{padding:10px 8px}.section table{font-size:12px}.section .table-wrap{overflow:visible}.section table{min-width:0;table-layout:fixed}.section th,.section td{overflow-wrap:anywhere}.section th:first-child{width:20%}#s-02 table thead{display:none}#s-02 table,#s-02 tbody,#s-02 tr,#s-02 td{display:block;width:100%}#s-02 tr{padding:14px;border-bottom:1px solid var(--stroke)}#s-02 td{border:0;padding:4px 0;font-size:12px}#s-02 td:first-child{font-size:18px;margin-bottom:6px}#s-02 td:nth-child(2):before{content:'小任务 · ';color:var(--sub)}#s-02 td:nth-child(3):before{content:'日常 · ';color:var(--sub)}#s-02 td:nth-child(4):before{content:'难题 · ';color:var(--sub)}#s-02 td:nth-child(5){color:var(--sub);font-size:11px}.refs ul{grid-template-columns:1fr}.footer{display:block}.footer span{display:block;margin-top:5px}.rates{gap:6px}.rates label{font-size:10px}.rates input{width:54px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media print{.mastnav,.efforts,.actionbar,.presets,.controls,.toast{display:none}.console{display:block}.chooser{display:none}.wrap{max-width:none;padding:0}.section{break-inside:avoid}.calc{display:block}.bar-input{print-color-adjust:exact}.bar-output{print-color-adjust:exact}body{background:#fafaf8;color:#22262a}.section-top{margin-top:25px}#s-01{display:block}}
+</style></head><body><div class="wrap">
+<header class="mast"><div class="brand"><span>▦</span>模型使用说明书</div><nav class="mastnav" aria-label="页面导航"><a href="#choose">按场景选</a><a href="#switch">切换成本</a><a href="#s-02">型号速查</a><button class="plain" id="theme" aria-label="切换深浅色">深浅色 ◐</button></nav></header>
+<div class="intro"><div><h1>模型怎么选，<br><span>看你要做什么。</span></h1><div class="date">GPT / CLAUDE / GEMINI / DEEPSEEK / GLM　·　核实于 2026.12.20</div></div><p>保留五家，放在一起比较。<br>在具体场景里，标出平衡首选<br>和质量优先的模型。</p></div>
+<main><div class="budget-context"><span><strong>你的使用条件：公司统一 key · 每月 $300 团队共享</strong></span><span>按 API 总成本考虑；公司网关的实际扣费与工具支持优先。</span></div><section id="choose" class="console" aria-label="按场景选择模型"><aside class="chooser"><div class="smallcap">现在想做什么？<span>点一下 ↓</span></div><div class="taskgrid" id="taskgrid"></div><p class="chooser-foot">每家只保留当前场景原来的一个型号。两个标签只在这五个型号里评选，可以落在同一个型号上。</p></aside><div class="recommend"><div class="recommend-top"><h2 id="scenario-title">写一份好方案</h2><div class="efforts" role="group" aria-label="当前任务复杂度"><button data-effort="save" aria-pressed="false">按规则做</button><button data-effort="balance" aria-pressed="true">需要设计</button><button data-effort="critical" aria-pressed="false">复杂判断</button></div></div><p class="case" id="case"></p><p class="scenario-rule" id="scenario-rule"></p><div class="examples-label">同一件事，三种具体问法 <span>点例子，看对应模型 ↓</span></div><div id="concrete-examples" class="concrete-examples"></div><div class="rec-head" aria-hidden="true"><div>你用哪家</div><div>建议从这里开始</div><div>这一步怎么用</div></div><div id="recommendations" aria-live="polite"></div><p class="rec-note">评选范围仅为眼前这五个固定型号。标签是基于能力定位、任务条件和成本的试用建议，尚未做同题盲测；质量标签不代表已证实的冠军。</p><div class="actionbar"><button id="copy">复制这项任务的提问模板 ↗</button><span id="task-check"></span></div></div></section>
+<p class="disclaimer">上面的三档表示任务复杂度。五个原有型号中的“平衡首选／质量优先”是横向标签；不新增型号，也不因为更贵就优先。</p>
+<div class="section-top"><h2>“明确”，到底明确到什么程度？</h2><p>主要看处理规则与验收标准，不是字数多少，也不是你问得是否详细。</p></div>
+<div class="three"><article class="rule"><div class="big">↧</div><h3>照着做</h3><p>“按模板列会议待办。”<br>要什么、怎么提取、怎么验收都定了。</p></article><article class="rule"><div class="big">↔</div><h3>一起想</h3><p>“收藏夹功能该怎么设计？”<br>目标有了，方法与细节还要一起想。</p></article><article class="rule"><div class="big">↗</div><h3>想透再定</h3><p>“转化涨、留存跌，要不要回滚？”<br>解释冲突证据，还要评估决策代价。</p></article></div>
+<div class="clear-test"><strong>试着填这句话：</strong>“请把【现成材料】按【已定规则】变成【可核对的结果】。”<br>三个空都能填清楚，可以先试省钱档。规则还要模型设计，用日常主力；涉及冲突证据与重要取舍，再考虑升级。<br><strong>反例：</strong>一万条反馈按固定标签分类，可以先用便宜档；一句“下季度该靠什么增长”，反而可能很难。</div><div class="section-top" id="switch"><h2>切便宜模型，下一轮可能更贵。</h2><p>不切也会携带历史；差异往往在缓存。拖动参数，看看后续做几轮才划算。</p></div>
+<section class="calc" aria-label="模型切换成本示意计算器"><div class="controls"><div class="presets"><button data-preset="short">短对话</button><button data-preset="long">长对话，只改一句</button><button data-preset="many">长对话，继续十轮</button></div><div class="control"><label for="history">每轮携带的历史 <output id="history-label"></output></label><input id="history" type="range" min="1000" max="200000" step="1000" value="100000"></div><div class="control"><label for="output">每轮输出（含内部推理）<output id="output-label"></output></label><input id="output" type="range" min="200" max="10000" step="200" value="2000"></div><div class="control"><label for="rounds">从现在往后做几轮 <output id="rounds-label"></output></label><input id="rounds" type="range" min="1" max="20" value="1"></div><details><summary>查看／调整示意单价</summary><div class="rates"><label>A 普通输入<input id="ai" type="number" min="0" step="0.1" value="10"></label><label>A 缓存输入<input id="ac" type="number" min="0" step="0.1" value="1"></label><label>A 输出<input id="ao" type="number" min="0" step="0.1" value="50"></label><label>B 普通输入<input id="bi" type="number" min="0" step="0.1" value="2"></label><label>B 缓存输入<input id="bc" type="number" min="0" step="0.1" value="0.2"></label><label>B 输出<input id="bo" type="number" min="0" step="0.1" value="10"></label></div><p style="margin-top:10px">单位：美元／百万 token。以上全部是假设价格，不对应任何具体型号。A 普通输入仅供比较；演示假设继续 A 时历史全部命中缓存。</p></details></div><div class="calc-right"><p class="calc-kicker">机制演示 · 非账单预测 · API 单价不能直接换算订阅额度</p><div class="barbox"><div class="bar-top"><span>继续 A <small>／历史已缓存</small></span><strong id="cost-a"></strong></div><div class="track" role="img" id="bar-a"><div class="bar-input" id="a-input"></div><div class="bar-output" id="a-output"></div></div></div><div class="barbox"><div class="bar-top"><span>换成 B <small>／首轮无缓存</small></span><strong id="cost-b"></strong></div><div class="track" role="img" id="bar-b"><div class="bar-input" id="b-input"></div><div class="bar-output" id="b-output"></div></div></div><div class="legend"><span>历史输入</span><span>新输出＋内部推理</span></div><div aria-live="polite"><p class="verdict" id="verdict"></p><p class="verdict-detail" id="verdict-detail"></p></div><details><summary>这个演示算了什么？</summary><div class="formula">A = 轮数 ×（历史 × A缓存价 + 输出 × A输出价）<br>B = 历史 × B普通价 +（轮数−1）× 历史 × B缓存价 + 轮数 × 输出 × B输出价<br>以上 token 数均除以 1,000,000 后计价。</div><p style="margin-top:10px">为隔离缓存影响，假设每轮历史长度不变、A 历史始终命中、B 从第二轮全部命中、两者输出量相同。不含新增提问、缓存写入、工具和返工费用；真实历史通常会增长，实际缓存也不保证命中。</p></details></div></section>
+<p class="below-note">依据：<a href="https://developers.openai.com/api/docs/guides/prompt-caching" target="_blank" rel="noopener">OpenAI 缓存说明</a>与<a href="https://developers.openai.com/api/docs/guides/conversation-state" target="_blank" rel="noopener">历史输入说明</a>。其他厂商和平台的缓存、计费与模型切换规则需各自核实。</p>
+<div class="section-top"><h2>实际怎么切？看剩下多少工作。</h2></div><div class="route"><article><b>历史短 · 任务变简单</b><h3>直接切便宜档</h3><p>不需要纠结每个 token。新问题换了主题，就新开对话。</p></article><div class="arrow">→</div><article><b>历史长 · 只剩一点修改</b><h3>直接做完</h3><p>专门总结和迁移也有成本；未必值得为了最后一句切型号。</p></article><div class="arrow">→</div><article><b>历史长 · 后面大量执行</b><h3>核对摘要，再交接</h3><p>在阶段结束时切。重要原文和数据仍要保留，摘要会损失细节。</p></article></div><p class="below-note">在原对话中说“忽略前文”，不代表软件停止携带历史，也不保证减少用量；需要实际压缩上下文，或新开对话只带必要材料。</p>
+<section class="section" id="s-01"><div class="section-header"><div class="section-number">01</div><h2>什么时候值得升级？</h2></div><figure class="table-wrap"><table><thead><tr><th>你现在的情况</th><th>下一步</th></tr></thead><tbody><tr><td>方法已定，只是整理、改写、提取</td><td>先用省钱档，抽查原文</td></tr><tr><td>需要组织信息、写方案、比较取舍</td><td>日常主力档，中等推理起步</td></tr><tr><td>条件相互冲突、错误难发现、决策重要</td><td>提高推理；仍不足再用旗舰审查</td></tr><tr><td>回答缺少最新价格、规则或可靠出处</td><td>先开搜索、补材料，升级模型不能补上事实</td></tr><tr><td>提醒两次仍漏掉关键约束</td><td>检查任务说明和材料；有必要再升级</td></tr></tbody></table></figure>
+<p><strong>记住三个问题：方法定了吗？条件打架吗？我看得出它错了吗？</strong></p></section>
+<section class="section" id="s-02"><div class="section-header"><div class="section-number">02</div><h2>五家型号，按角色记</h2></div><figure class="table-wrap"><table><thead><tr><th>家族</th><th>明确小任务</th><th>日常工作</th><th>难题再升级</th><th>特别留意</th></tr></thead><tbody><tr><td>GPT</td><td>GPT-6 Luna</td><td>GPT-6.2 Sol</td><td>GPT-6.3 Astra</td><td>GPT-6.1 Terra 可作看图与界面操作的经济候选</td></tr><tr><td>Claude</td><td>Haiku 5.5</td><td>Sonnet 5.5</td><td>Opus 5.5 → Fable 5.2</td><td>Sonnet 起步是本页的预算建议；官方多数工作默认推荐 Opus</td></tr><tr><td>Gemini</td><td>3.5 Flash-Lite</td><td>Helium</td><td>4 Neon → 4 Carbon</td><td>当前命名已不限于 Pro / Flash；注意你所用入口的开放情况</td></tr><tr><td>DeepSeek</td><td>V4.1 Flash，非思考</td><td>V4.1 Flash，思考</td><td>V4 Pro，纯文字难题备选</td><td>Flash 支持视觉；当前 V4 Pro 不支持原生视觉</td></tr><tr><td>GLM</td><td>5.3-Flash</td><td>5.3-Flash</td><td>5.4</td><td>这两个 API 型号只支持开启思考，不能靠关思考省钱</td></tr></tbody></table></figure>
+<p><strong>6.1 Sol 与 6.2 Sol 怎么选？</strong> 在你们公司这种统一 key 的场景，先看网关实际扣费。官方 API 标准速度、常规上下文下，两者输出均为 $10／百万 token。新任务优先 6.2；6.1 已做到一半且效果满意，可以继续。单价相同不保证每项任务总消耗相同。<a href="https://learn.chatgpt.com/docs/pricing">积分依据</a> · <a href="https://developers.openai.com/api/docs/models/gpt-6.1-sol">6.1 API</a> · <a href="https://developers.openai.com/api/docs/models/gpt-6.2-sol">6.2 API</a></p>
+<p>型号与官方定位核实于 2026-12-20。表中“日常／难题”是场景角色映射，不是跨厂商同题实测排名。API 目录不保证你的聊天 App 或第三方平台已开放相同型号、工具和额度。</p></section>
+<section class="section" id="s-03"><div class="section-header"><div class="section-number">03</div><h2>一项工作，分三段付费</h2></div><ol><li>定方向：用日常主力梳理目标、约束与判断标准。问题确实困难时升级。</li><li>做执行：方案确定后，把格式化、改写和批量提取交给省钱档；保留出处并抽查。</li><li>查关键：重要结论让较强模型找反例；核验必须提供原始证据，模型复核不能代替事实核验。</li></ol>
+<p>长对话转入大量执行时，可以核对一份“目标＋硬约束＋已确认事实＋决策理由＋未决问题＋来源”的交接摘要，再开新对话。只剩一处小改动，直接做完即可。</p>
+<p><strong>别为了省一点单价，付出更多返工时间。</strong></p></section>
+<section class="section refs" id="s-04"><div class="section-header"><div class="section-number">04</div><h2>官方来源与适用边界</h2></div><p>下面的来源支持型号、定位、模态和机制；具体场景推荐是本页的使用建议。没有进行跨家同题盲测或社交口碑调查。</p>
+<ul><li><a href="https://developers.openai.com/api/docs/guides/model-selection">GPT：官方模型选择指南</a></li><li><a href="https://learn.chatgpt.com/docs/pricing">GPT：ChatGPT / Codex 用量与价格</a></li><li><a href="https://developers.openai.com/api/docs/guides/prompt-caching">GPT：缓存机制</a></li><li><a href="https://developers.openai.com/api/docs/guides/conversation-state">GPT：对话状态与历史输入计费</a></li><li><a href="https://platform.claude.com/docs/en/models/overview">Claude：模型目录</a></li><li><a href="https://platform.claude.com/docs/en/about-claude/models/choosing-a-model">Claude：模型选择</a></li><li><a href="https://aistudio.google.com/docs/models">Gemini：模型目录</a></li><li><a href="https://aistudio.google.com/docs/choosing-a-model">Gemini：模型选择</a></li><li><a href="https://api-docs.deepseek.com/updates/">DeepSeek：更新记录</a></li><li><a href="https://api-docs.deepseek.com/quick_start/pricing/">DeepSeek：模型、模式与价格</a></li><li><a href="https://docs.bigmodel.cn/cn/guide/models/vlm/glm-5.3-flash">GLM-5.3-Flash：官方说明</a></li><li><a href="https://docs.bigmodel.cn/cn/guide/models/glm-5.4">GLM-5.4：官方说明</a></li></ul>
+<p>联网、读文件、操作应用、制作成品都依赖实际产品提供的工具。能理解图像不等于能生成图像；上下文容量不保证找得到每处细节；国内云端服务也不等于本地部署。</p></section>
+</main><footer class="footer"><span>团队共享 $300／月 · 平衡作为默认，质量优先用于值得投入的任务。</span><span>离线单文件 · 场景建议／非能力排行榜 · 2026.12.20</span></footer></div><div id="toast" class="toast" role="status"></div><script>const concrete={"tidy": [["把这份会议记录里的待办列出来，保留负责人、截止日期；没写的标为未定。", "材料有了，字段定了，能逐条对照原文。"], ["这次会开得很散，帮我梳理大家争论什么、哪些已经达成一致、还有什么没定。", "需要理解分散发言，判断分歧与共识。"], ["销售说要做 A，研发说做不了，老板要求月底上线。结合会议原文，找出冲突并提出取舍方案。", "诉求相互影响，要推断代价并检查遗漏。"]], "write": [["这是已定稿的需求。按“背景、流程、验收标准”三个栏目重新排版，不新增内容。", "结构和内容已定，只做转换；别让它顺便设计。"], ["我要做收藏夹功能。用户是内容消费者，帮我补齐流程、异常状态和验收标准，写 PRD 初稿。", "目标有了，功能细节与边界还要设计。"], ["收藏夹涉及多人共享、不同权限、同步和历史数据迁移。检查这份 PRD 的冲突，列出可能阻塞上线的漏洞。", "多条件联动，遗漏不易看出；适合高推理或旗舰审查。"]], "decision": [["按我给的 RICE 公式和表格数字，算出各需求分数并排序；不要改变权重。", "公式、数据和规则齐了；数字最好用代码计算。"], ["这十个需求只能做三个。结合用户反馈、工作量和业务目标，帮我制定优先级并解释取舍。", "选择标准和取舍需要讨论，分数不能直接替代判断。"], ["新功能上线后转化涨了但留存跌了。结合分组、渠道、实验与埋点变化，判断可能原因和下一步验证。", "需要排除混杂因素；强模型也不能凭数据不足证明因果。"]], "travel": [["这些酒店的房型、价格和地址我已经查好了。按含早、可取消、距车站距离整理成表。", "只整理已提供资料，缺失字段标未知。"], ["一家四口去东京五天，带老人、不想赶路。结合交通和营业时间，安排每天行程并附最新来源。", "地点、路程、体力与营业时间需要协调；先确认能联网。"], ["两条旅行路线都有不便：一条转机紧、一条贵且换酒店多。结合预算、行动限制与取消条款做取舍，给延误备选。", "只有约束多且损失大时才值得升档，普通旅行不必用旗舰。"]], "long": [["按“使用场景、抱怨原话、提到的功能”三个字段，提取这二十份访谈，并标出原文位置。", "二十份也可以是明确任务：提取规则已经给定。"], ["阅读这些访谈，归纳反复出现的痛点，找出不同用户的差异，并附支持与反对的原话。", "分类标准还没定，需要发现主题并处理反例。"], ["访谈说用户需要这个功能，但行为数据相反。综合两类证据，判断是样本偏差、表达偏差还是分群差异。", "证据冲突，需要提出解释并设计验证；保留原始证据。"]], "visual": [["读这张商品参数截图，把型号、容量、接口逐项抄成表；看不清的留空。", "先满足看图能力，任务本身只是提取。"], ["看这五张竞品页面截图，比较用户完成购买的步骤，指出信息层级和交互上的差异。", "要理解界面与流程，不能只识别文字。"], ["结合页面截图、漏斗数据和用户录屏，分析为什么结算流失，区分观察到的现象和待验证假设。", "跨材料解释行为；录屏需实际支持视频或先抽帧。"]], "build": [["这个 HTML 已经能用。把按钮文字改成“立即保存”，其他行为不变。", "改动位置和验收结果清楚，适合小模型。"], ["把这份需求做成可点击的收藏夹原型，支持新增、重命名和删除，并验证交互。", "需要设计结构、写代码与实际测试，用日常主力。"], ["现有原型加了多人权限后出错。跨页面检查状态与数据流，修复问题并确认旧功能没坏。", "跨模块依赖多，需要追踪原因和回归验证。"]], "automation": [["把这一万条反馈按我给的五类规则打标签，不符合的进“待人工判断”；先验证一百条样本。", "数量多不等于判断难，固定规则可先试省钱档。"], ["这些反馈没有统一标签。先设计分类体系，拿一百条试分，找出重叠和歧义，再修改规则。", "先设计和验证方法，用主力；规则稳定后降档批量跑。"], ["误分可能导致错误的需求决策。找出规则的系统性偏差，设计人工复核条件和有代表性的验证样本。", "高影响的边界审查值得更多推理，不能只比较处理速度。"]], "shopping": [["这是三款吸尘器的官方参数。按重量、续航、集尘方式整理成表，缺失的不要猜。", "材料和字段已定，只做提取；不让它凭记忆补参数。"], ["预算三千，给父母买吸尘器，家里有宠物、不想机器太重。查近期资料，筛选三款并解释取舍。", "要把需求变成筛选条件，再核验规格、价格和真实体验。"], ["买工作电脑要兼顾公司仅支持 Windows 的软件、现有双屏扩展坞、出差续航和偶尔剪辑。检查候选配置的兼容性与取舍。", "接口、系统和性能条件互相影响；可先用主力，兼容性仍需查官方资料。"]]};
+const fixedFiveLabels={"tidy": {"save": {"balanced": 0, "quality": 1, "balancedReason": "固定字段提取，以低单价完成并抽查。", "qualityReason": "当前五项中，优先试专门定位于分类、提取的 Haiku；是否更少漏项需用原文验证。"}, "balance": {"balanced": 3, "quality": 0, "balancedReason": "先用低成本思考模式梳理共识与分歧，抽查原文。", "qualityReason": "当前五项中优先试 Sol 对条件、歧义和遗漏的综合处理。"}, "critical": {"balanced": 2, "quality": 0, "balancedReason": "复杂交互分析先试 Neon，协调诉求与约束。", "qualityReason": "在这五项中，复杂矛盾与遗漏审查优先试 Astra。"}}, "write": {"save": {"balanced": 0, "quality": 1, "balancedReason": "只是按模板重排定稿，轻量处理足够作为起点。", "qualityReason": "优先试 Haiku 的边界明确文本加工能力，检查结构转换是否忠实保留原文。"}, "balance": {"balanced": 1, "quality": 1, "balancedReason": "Sonnet 的内容创作和多轮迭代定位，适合兼顾成本的 PRD 初稿与文案修改。", "qualityReason": "文稿结构、可读性和持续改稿是这里的重点，仍优先试 Sonnet；需要用实际稿件验证效果。"}, "critical": {"balanced": 1, "quality": 0, "balancedReason": "Opus 已在当前五项中，适合多角色与复杂文档工作。", "qualityReason": "Astra 的复杂推理定位适合审查权限、同步与迁移条件之间的连锁影响。"}}, "decision": {"save": {"balanced": 0, "quality": 0, "balancedReason": "公式和输入已定，用轻量模型调用计算工具即可。", "qualityReason": "这个例子质量主要靠计算工具和公式核对；升级其他候选未必有收益。"}, "balance": {"balanced": 0, "quality": 0, "balancedReason": "Sol 中等推理适合梳理选项、标准和取舍。", "qualityReason": "优先试 Sol 检查假设、反例和遗漏条件；结论必须能回到证据。"}, "critical": {"balanced": 2, "quality": 0, "balancedReason": "Neon 适合密集分析；先核对数据和可能解释。", "qualityReason": "在这五项中优先试 Astra 的复杂推理定位；数据不足不能证明因果。"}}, "travel": {"save": {"balanced": 0, "quality": 1, "balancedReason": "已查好的酒店材料只需转成固定表格。", "qualityReason": "优先试 Haiku 提取限定条件，并逐项核对；不是让它凭空规划行程。"}, "balance": {"balanced": 2, "quality": 0, "balancedReason": "相同搜索条件下，Helium 适合多步骤日常规划与效率优先。", "qualityReason": "在相同来源与工具条件下，优先试 Sol 检查行程约束与备选；不是实时信息准确率排名。"}, "critical": {"balanced": 2, "quality": 0, "balancedReason": "同等搜索和材料下，用 Neon 检查预算、交通和备选。", "qualityReason": "当前五项中优先试 Astra 排查连锁影响；实际条款仍须核验。"}}, "shopping": {"save": {"balanced": 0, "quality": 1, "balancedReason": "官方参数已提供，先低成本提取固定字段。", "qualityReason": "优先试 Haiku 处理字段与限定条件；仍不能补写资料里没有的规格。"}, "balance": {"balanced": 0, "quality": 0, "balancedReason": "Sol 先把需求变成筛选标准，再比较规格。", "qualityReason": "当前五项中仍优先试 Sol 检查兼容性与冲突条件；必须查官方参数。"}, "critical": {"balanced": 2, "quality": 0, "balancedReason": "复杂兼容性先试 Neon 与官方材料结合分析。", "qualityReason": "当前五项中优先试 Astra 审查接口、系统与性能限制的相互影响。"}}, "long": {"save": {"balanced": 2, "quality": 4, "balancedReason": "大量材料的固定提取，Flash-Lite 的长输入与摘要定位适合作为起点。", "qualityReason": "GLM 的文件与结构化输出适合作为完整性复核候选；未实测谁漏项最少。"}, "balance": {"balanced": 2, "quality": 0, "balancedReason": "Helium 的长材料与混合输入定位适合日常资料综合。", "qualityReason": "当前五项中，跨文字材料的证据与反例分析优先试 Sol；必须保留来源位置。"}, "critical": {"balanced": 2, "quality": 0, "balancedReason": "Neon 先处理相互冲突的文字证据和假设。", "qualityReason": "当前五项中优先试 Astra 做深入的替代解释与验证设计。"}}, "visual": {"save": {"balanced": 0, "quality": 4, "balancedReason": "当前例子只是截图抄参数，Terra 的视觉定位适合经济起步。", "qualityReason": "在这五项中优先试 GLM 的原生视觉和文件处理；看不清的内容必须留空。"}, "balance": {"balanced": 2, "quality": 2, "balancedReason": "Helium 能原生处理图、音频、视频，覆盖当前场景所需输入。", "qualityReason": "仍选 Helium：其他候选未必原生支持音频；先过能力门槛，不按价格选。"}, "critical": {"balanced": 2, "quality": 2, "balancedReason": "当前五项中 Neon 原生覆盖录音与录屏输入，适合交互分析。", "qualityReason": "Neon 原生覆盖图像、音频和视频，能在共同输入条件下直接分析录屏与声音线索。"}}, "build": {"save": {"balanced": 0, "quality": 4, "balancedReason": "只改一个按钮文字，先用轻量模型并核对差异。", "qualityReason": "GLM 是当前五项里优先试的代码候选；小改动仍可能没有可见质量收益。"}, "balance": {"balanced": 4, "quality": 1, "balancedReason": "先试 GLM 的视觉代码与工具工作流；以公司网关实际扣费和返工量验收。", "qualityReason": "Sonnet 的定向代码、工具与交互实现定位适合页面原型；以实际运行结果验收。"}, "critical": {"balanced": 1, "quality": 1, "balancedReason": "Opus 的长程代码与工具定位适合跨页面调试。", "qualityReason": "Opus 的长程代码、多文件理解与工具工作流定位，更贴近当前跨页面调试任务。"}}, "automation": {"save": {"balanced": 0, "quality": 1, "balancedReason": "规则固定且量大，先用 Luna 跑代表性小样本。", "qualityReason": "在这五项中优先试 Haiku 的分类、提取定位，以边界样本错误率验收。"}, "balance": {"balanced": 3, "quality": 0, "balancedReason": "分类规则尚未确定，先用 Flash 思考模式试分与迭代。", "qualityReason": "当前五项中优先试 Sol 检查分类歧义和失败处理，再批量执行。"}, "critical": {"balanced": 3, "quality": 0, "balancedReason": "纯文字规则偏差审查可先试 V4 Pro，先评估边界样本。", "qualityReason": "在当前五项中优先试 Astra 审查系统性偏差；以样本结果验证。"}}};
+
+const vendors=[['GPT','OpenAI','https://developers.openai.com/api/docs/guides/model-selection'],['Claude','Anthropic','https://platform.claude.com/docs/en/models/overview'],['Gemini','Google','https://aistudio.google.com/docs/models'],['DeepSeek','深度求索','https://api-docs.deepseek.com/quick_start/pricing/'],['GLM','智谱','https://docs.bigmodel.cn/cn/guide/models/vlm/glm-5.3-flash']];
+const tiers={save:['GPT-6 Luna','Haiku 5.5','3.5 Flash-Lite','V4.1 Flash','GLM-5.3-Flash'],balance:['GPT-6.2 Sol','Sonnet 5.5','Helium','V4.1 Flash','GLM-5.3-Flash'],critical:['GPT-6.3 Astra','Opus 5.5','4 Neon','V4 Pro','GLM-5.4']};
+const tasks=[
+{id:'tidy',icon:'≡',label:'整理、改写',title:'把材料整理清楚',example:'会议纪要、待办提取、反馈分类、改写一段话。',rule:'方法已经明确，先用省钱档。抽查原文与出处，比多开一档更有用。',default:'save',notes:['低推理；按固定格式提取','适合边界明确的分类与提取','轻量摘要、翻译、结构化','明确小任务可用非思考模式','支持文件；API 仍有思考消耗'],check:'检查：有没有漏掉原文限制？',prompt:'请按我给定的格式整理材料。保留事实、数字、限定条件和出处；无法确定的项目标为待确认，不补写。先给结果，再列需要我核对的地方。'},
+{id:'write',icon:'↗',label:'写方案、文案',title:'写一份好方案',example:'PRD 初稿、汇报材料、产品文案、活动方案。',rule:'要组织信息、补齐结构，从日常主力开始。方案定了，后续改写可降档。',default:'balance',notes:['中等推理，先列目标与验收标准','预算优先的写作与方案候选','整理材料，形成完整草稿','中文初稿候选；分析时开思考','文件与办公工作流候选'],check:'检查：目标和验收标准对齐了吗？',prompt:'请帮助我完成方案。先根据材料明确目标、受众、约束与验收标准，再写结构和初稿。区分已知事实与假设，列出缺失信息；不要用套话补足篇幅。'},
+{id:'decision',icon:'⇄',label:'做判断、取舍',title:'这件事，值得做吗？',example:'需求优先级、指标归因、商业判断、方案评审。',rule:'先用主力梳理选项；条件冲突、错误难发现时，提高推理或让旗舰审查。',default:'balance',notes:['检查假设与替代解释','复杂审查可升 Opus；仍不足再试 Fable','复杂分析可升 Neon；深度核验再试 Carbon','纯文字难题可试 V4 Pro','复杂任务可升 5.4；仍须核验证据'],check:'检查：什么证据会推翻结论？',prompt:'请比较可行选项。列出判断标准、关键假设、证据和未知项，给出取舍及反例。说明哪些信息会改变推荐；不要把相关性直接写成因果。'},
+{id:'travel',icon:'⌕',label:'规划旅行',title:'查清楚，再做选择',example:'旅行行程、酒店比较、购买电脑或家电。',rule:'优先选能联网、有可靠出处的入口。简单整理可省钱；多约束取舍再用主力。',default:'balance',notes:['确认搜索可用，再比较取舍','用支持网页搜索的产品入口','开启搜索；多约束时可升 Neon','确认搜索／URL 工具可用','确认入口能搜索；规格要核验'],check:'检查：日期、价格、退改规则有出处吗？',prompt:'请根据我的预算、日期、使用需求和硬约束筛选选项。查询最新来源，标明核实日期；先排除不满足硬条件的选项，再比较差异。价格、营业时间、兼容性与退改规则需核验；区分官方事实和个人体验。'},
+{id:'shopping',icon:'▱',label:'挑商品、比配置',title:'买哪款，先看你的限制',example:'买电脑、家电、数码产品，比较配置与适用条件。',rule:'先用联网主力梳理需求。抄参数可以省钱，复杂兼容性才考虑更多推理；贵不等于适合。',default:'balance',notes:['联网核验规格，再解释取舍','使用带搜索的入口核验来源','搜索产品资料，结合实际需求筛选','确认搜索可用；保留参数来源','核实搜索工具与最新规格'],check:'检查：型号、兼容性、价格核实了吗？',prompt:'请基于预算、使用场景与硬约束筛选商品。先区分必须项和可妥协项，再比较候选。规格和兼容性以官方资料核验，价格注明日期；真实用户评价与官方事实分开，不编造使用体验。'},
+{id:'long',icon:'▤',label:'读长文、做调研',title:'从很多材料里找重点',example:'长报告、多份访谈、竞品材料、跨文档综合。',rule:'提取用便宜档，跨材料判断用主力。长上下文只是容量，不代表不会遗漏细节。',default:'balance',notes:['按问题取证，保留原文位置','文档综合候选；冲突证据再升档','长材料与混合模态输入候选','提取后抽查；纯文字深析可升 Pro','支持文件；复杂交付可试 5.4'],check:'检查：结论能回到哪段原文？',prompt:'请围绕我的研究问题分析材料。先列材料范围，再提取支持和反对证据，保留来源与页码／原文位置。分开呈现来源事实、推断和未覆盖内容；不要仅靠摘要复核关键结论。'},
+{id:'visual',icon:'▧',label:'看图、音频视频',title:'先确认，它看得见什么',example:'产品截图、图表、录音或视频内容理解。',rule:'先筛输入模态，再选档位。截图与视频是不同能力，支持看图不等于原生听音频。',default:'balance',notes:['Terra 是截图与操作的经济候选','通用型号支持图片；音视频先转录／抽帧','通用系列支持图、音频、视频输入','用支持视觉的 Flash；V4 Pro 不适用','5.3-Flash 支持图像、视频与文件'],check:'检查：实际入口支持这种文件吗？',prompt:'请分析我提供的图像或音视频材料。只报告实际可见／可听到的内容，给出位置或时间点；不清楚处标注无法判断。若当前入口不支持该模态，请先说明，并建议合适的转录或抽帧方式。'},
+{id:'build',icon:'⌘',label:'做页面、原型',title:'把想法做成能用的东西',example:'产品原型、HTML 页面、数据脚本、交互演示。',rule:'小改动用便宜档；从零实现、调试与验证用主力。操作文件需要执行环境。',default:'balance',notes:['Sol 起步；复杂工程再试 Astra','Sonnet 起步；复杂项目可试 Opus','交互实现候选；复杂工程升 Neon','Flash 可试代码；纯文字难题再试 Pro','代码与办公成品工作流候选'],check:'检查：交互真的测试过了吗？',prompt:'请把需求做成可运行的交付物。先明确用户流程和验收标准，再实现并在实际环境验证。展示可查看的结果，说明已验证与未验证部分；不要只给我实现计划。'},
+{id:'automation',icon:'⟳',label:'批量、自动化',title:'重复很多次，才要算细账',example:'批量分类、字段提取、自动生成固定格式内容。',rule:'先用小样本验证便宜模型。把错误率、返工、工具费用算进去，再决定是否扩大。',default:'save',notes:['固定结构输出；抽样验收','高吞吐分类与提取候选','轻量、批量处理候选','Flash＋结构化输出候选','工具工作流候选；评估思考成本'],check:'检查：有没有样本与失败处理？',prompt:'请按明确规则处理任务。先用有代表性的少量样本验证，输出固定结构；无法判定时进入人工复核，不强行猜测。报告错误类型与边界情况，验证通过后再批量执行。'}];
+let current='write',effort='balance';const $=id=>document.getElementById(id);const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+$('taskgrid').innerHTML=tasks.map(t=>`<button class="task" data-task="${t.id}" aria-pressed="${t.id===current}"><span class="sym" aria-hidden="true">${t.icon}</span><span>${t.label}</span><span class="arr" aria-hidden="true">›</span></button>`).join('');
+
+const sourceFor=(v,m)=>v===4&&m.includes('5.4')?'https://docs.bigmodel.cn/cn/guide/models/glm-5.4':vendors[v][2];
+function renderPicks(){return fixedFiveLabels[current][effort];}
+
+function render(){const t=tasks.find(t=>t.id===current);$('concrete-examples').innerHTML=concrete[current].map((x,i)=>{const k=['save','balance','critical'][i];return `<button class="example" data-example="${k}" aria-pressed="${effort===k}"><b>${['省钱档 · 直接加工','日常主力 · 需要设计','升级候选 · 判断与验证'][i]}</b><q>${esc(x[0])}</q><small>为什么：${esc(x[1])}</small></button>`}).join('');$('scenario-title').textContent=t.title;$('case').textContent=t.example;$('scenario-rule').textContent=t.rule;$('task-check').textContent=t.check;document.querySelectorAll('[data-task]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.task===current));document.querySelectorAll('[data-effort]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.effort===effort));
+const chosen=renderPicks();
+$('recommendations').innerHTML=vendors.map((v,i)=>{let m=tiers[effort][i],hint=effort==='save'?'先验证质量，再扩大使用':effort==='critical'?'用于关键审查，仍需核验证据':'日常起步，不必每次拉满';let why=t.notes[i];let url=v[2];
+if(i===0&&current==='visual'&&effort!=='critical'){m='GPT-6.1 Terra';hint='截图／界面；音视频需另看入口'}
+if(i===3){hint=effort==='save'?'明确任务可用非思考':'分析任务开启思考';if(effort==='critical'&&current==='visual'){m='V4.1 Flash';hint='视觉硬条件优先，不能换 V4 Pro'}else if(effort==='critical'){hint='纯文字难题备选；不支持原生视觉'}}
+if(i===4){hint='API 仅支持开启思考';if(effort==='critical')url='https://docs.bigmodel.cn/cn/guide/models/glm-5.4'}
+if(i===1&&current==='visual'){hint='图片可用；音视频先转录／抽帧'}
+if(i===2&&current==='visual'){hint='图像／音频／视频；需入口支持'}
+if(effort==='save'&&!['tidy','automation'].includes(current)){hint='按当前例子的明确规则执行'}
+const badges=[];if(chosen.balanced===i)badges.push('<span class="row-pick">平衡首选</span>');if(chosen.quality===i)badges.push('<span class="row-pick">质量优先</span>');const reasons=[];if(chosen.balanced===i)reasons.push('平衡：'+chosen.balancedReason);if(chosen.quality===i)reasons.push('质量：'+chosen.qualityReason);if(reasons.length)why=reasons.join(' ');return `<div class="rec-row" data-vendor-index="${i}"><div class="vendor">${v[0]}<small>${v[1]}</small></div><div class="model"><b class="fixed-model">${m}</b> ${badges.join(' ')}<small>${hint}</small></div><div class="why">${esc(why)} <a href="${url}" target="_blank" rel="noopener" aria-label="${v[0]} 官方能力依据">↗</a></div></div>`}).join('');}
+$('taskgrid').addEventListener('click',e=>{const b=e.target.closest('[data-task]');if(!b)return;current=b.dataset.task;effort=tasks.find(t=>t.id===current).default;render()});document.querySelector('.efforts').addEventListener('click',e=>{const b=e.target.closest('[data-effort]');if(!b)return;effort=b.dataset.effort;render()});
+document.getElementById('concrete-examples').addEventListener('click',e=>{const b=e.target.closest('[data-example]');if(!b)return;effort=b.dataset.example;render()});
+let toastTimer;function toast(text){$('toast').textContent=text;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').textContent='',2800)}
+$('copy').addEventListener('click',async()=>{const t=tasks.find(t=>t.id===current);const text=concrete[current][['save','balance','critical'].indexOf(effort)][0]+'\n\n补充要求：'+(effort==='save'?'仅按给定规则处理，不自行扩展任务。保留事实、限制条件与出处；缺失信息标为待确认，结果应能逐条核对。':t.prompt);try{await navigator.clipboard.writeText(text);toast('提问模板已复制')}catch{let a=document.createElement('textarea');a.value=text;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();const ok=document.execCommand('copy');a.remove();toast(ok?'提问模板已复制':'请在弹出的文本框中复制');if(!ok)window.prompt('复制提问模板',text)}});
+$('theme').addEventListener('click',()=>{const dark=document.documentElement.dataset.mode==='dark'||(!document.documentElement.dataset.mode&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.mode=dark?'light':'dark';$('theme').setAttribute('aria-label',dark?'切换深色模式':'切换浅色模式')});
+function calc(){const H=+$('history').value,O=+$('output').value,N=+$('rounds').value;const val=id=>Math.max(0,Number($(id).value)||0);let ai=H*val('ac')*N/1e6,ao=O*val('ao')*N/1e6,bi=H*(val('bi')+val('bc')*(N-1))/1e6,bo=O*val('bo')*N/1e6;const a=ai+ao,b=bi+bo,max=Math.max(a,b,.000001);$('history-label').textContent=H.toLocaleString()+' tokens';$('output-label').textContent=O.toLocaleString()+' tokens';$('rounds-label').textContent=N+' 轮';$('cost-a').textContent='$'+a.toFixed(3);$('cost-b').textContent='$'+b.toFixed(3);[['a-input',ai],['a-output',ao],['b-input',bi],['b-output',bo]].forEach(([id,v])=>$(id).style.width=(v/max*100)+'%');$('bar-a').setAttribute('aria-label',`继续 A，总计 ${a.toFixed(3)} 美元，历史输入 ${ai.toFixed(3)}，输出 ${ao.toFixed(3)}`);$('bar-b').setAttribute('aria-label',`换 B，总计 ${b.toFixed(3)} 美元，历史输入 ${bi.toFixed(3)}，输出 ${bo.toFixed(3)}`);const delta=b-a;$('verdict').textContent=Math.abs(delta)<.000001?'这组假设下，两种方案费用相同。':delta>0?`这 ${N} 轮，继续 A 少花 $${delta.toFixed(3)}。`:`这 ${N} 轮，换 B 少花 $${(-delta).toFixed(3)}。`;$('verdict-detail').textContent=delta>0?'B 的普通单价低，也可能高于 A 的缓存价。只做少量工作，未必值得切。':'后续缓存和较便宜的输出，抵消了 B 首次处理历史的成本。真实结果仍要看实际用量。'}
+document.querySelectorAll('.calc input').forEach(e=>e.addEventListener('input',calc));document.querySelectorAll('[data-preset]').forEach(b=>b.addEventListener('click',()=>{const x={short:[5000,2000,1],long:[150000,200,1],many:[100000,2000,10]}[b.dataset.preset];['history','output','rounds'].forEach((id,i)=>$(id).value=x[i]);calc()}));
+render();calc();
+</script></body></html>
